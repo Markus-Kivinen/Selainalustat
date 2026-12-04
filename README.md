@@ -11,7 +11,7 @@ kahdesta osasta:
 Tarkemmat kuvaukset (tietokanta, rajapinta, rakenne, analyysit ja
 interaktiivisuus) ovat osien omissa README-tiedostoissa.
 
-## Käynnistys
+## Käyttö
 
 1. **Backend** (kansiossa `backend`):
 
