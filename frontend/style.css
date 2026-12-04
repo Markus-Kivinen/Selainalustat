@@ -10,6 +10,9 @@
 .bar {
   fill: var(--liiga-blue);
 }
+.bar.opponent {
+  fill: var(--loss);
+}
 .average-line {
   fill: none;
   stroke: var(--liiga-blue);
@@ -101,7 +104,8 @@ label,
   gap: 2em;
   align-items: end;
 }
-#controls input {
+#controls input,
+#controls select {
   height: 2em;
   font-size: 1em;
   border: 1px solid var(--border);

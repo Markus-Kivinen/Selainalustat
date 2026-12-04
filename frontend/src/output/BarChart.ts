@@ -6,13 +6,18 @@ import type { Dimensions } from "./chartUtils";
 
 export type Metric = "wins" | "avgGoals";
 
-const METRICS: Record<Metric, { title: string; format: string }> = {
-  wins: { title: "Voitot joukkueittain", format: "d" },
-  avgGoals: { title: "Maalit / ottelu joukkueittain", format: ".2f" },
+const METRICS: Record<Metric, { title: string; teamTitle: string; format: string }> = {
+  wins: { title: "Voitot joukkueittain", teamTitle: "Voitot & häviöt", format: "d" },
+  avgGoals: {
+    title: "Maalit / ottelu joukkueittain",
+    teamTitle: "Tehdyt & päästetyt maalit / ottelu",
+    format: ".2f",
+  },
 };
 
 export class BarChart implements Output<TeamStats[]> {
   metric: Metric = "wins";
+  team = "";
   data: TeamStats[] = [];
 
   private dimensions!: Dimensions;
@@ -72,8 +77,8 @@ export class BarChart implements Output<TeamStats[]> {
     this.data = report;
 
     const { boundedHeight, boundedWidth } = this.dimensions;
-    const { title, format } = METRICS[this.metric];
-    this.title.text(title);
+    const { title, teamTitle, format } = METRICS[this.metric];
+    this.title.text(this.team ? `${this.team}: ${teamTitle}` : title);
     const valueAccessor = (d: TeamStats): number => d[this.metric];
     const data = report
       .slice()
@@ -132,7 +137,8 @@ export class BarChart implements Output<TeamStats[]> {
               .attr("height", 0)
               .remove(),
           ),
-      );
+      )
+      .classed("opponent", (d) => this.team !== "" && d.team !== this.team);
 
     this.labelsGroup
       .selectAll<SVGTextElement, TeamStats>("text")

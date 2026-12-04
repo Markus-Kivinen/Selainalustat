@@ -18,6 +18,7 @@ import { LineChart } from "./output/LineChart";
 
 const fromInput = document.getElementById("fromDate") as HTMLInputElement;
 const toInput = document.getElementById("toDate") as HTMLInputElement;
+const teamSearch = document.getElementById("teamSearch") as HTMLInputElement;
 const status = document.getElementById("status") as HTMLElement;
 
 const barChart = new BarChart("barChart");
@@ -58,6 +59,10 @@ const overviews: Overview<any>[] = [
 ];
 
 let allGames: GameData[] = [];
+let teams: string[] = [];
+
+const selectedTeam = (): string =>
+  teams.find((team) => team.toLowerCase() === teamSearch.value.trim().toLowerCase()) ?? "";
 
 const toInputValue = (date: Date): string =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -65,14 +70,17 @@ const toInputValue = (date: Date): string =>
 const filterGames = (): GameData[] => {
   const from = fromInput.valueAsDate;
   const to = toInput.valueAsDate;
+  const team = selectedTeam();
   return allGames.filter((game) => {
     const day = Date.UTC(game[0].getFullYear(), game[0].getMonth(), game[0].getDate());
-    return (!from || day >= from.getTime()) && (!to || day <= to.getTime());
+    const teamMatches = !team || game[1] === team || game[2] === team;
+    return (!from || day >= from.getTime()) && (!to || day <= to.getTime()) && teamMatches;
   });
 };
 
 const update = (): void => {
   const games = filterGames();
+  barChart.team = selectedTeam();
   status.textContent = `${games.length} / ${allGames.length} ottelua valittu`;
   for (const overview of overviews) {
     overview.makeAndPrintReport(games);
@@ -94,7 +102,11 @@ const main = async (): Promise<void> => {
   const fillList = (id: string, names: string[]): void => {
     document.getElementById(id)!.innerHTML = names.map((name) => `<li>${name}</li>`).join("");
   };
-  fillList("footerTeams", teamsOf(allGames));
+  teams = teamsOf(allGames);
+  fillList("footerTeams", teams);
+  document.getElementById("teamList")!.innerHTML = teams
+    .map((name) => `<option value="${name}"></option>`)
+    .join("");
   fillList("footerReferees", Array.from(new Set(allGames.map((game) => game[6]))).sort());
 
   const dates = allGames.map((game) => game[0].getTime());
@@ -103,6 +115,7 @@ const main = async (): Promise<void> => {
 
   fromInput.addEventListener("change", update);
   toInput.addEventListener("change", update);
+  teamSearch.addEventListener("input", update);
 
   let currentMetric = "wins";
   const showCharts = (metric: string): void => {
