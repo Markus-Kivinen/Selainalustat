@@ -1,4 +1,4 @@
-# Liiga 2025-2026: (synteettisen) otteludatan analysointi
+# Liiga 2025-2026 tilastot
 
 Liigan runkosarjan 2025-2026 otteludatan analysointisovellus. Projekti koostuu
 kahdesta osasta:

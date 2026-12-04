@@ -1,4 +1,4 @@
-# Liiga 2025-2026 tilasto-API
+# Liiga 2025-2026 tilastot: backend
 
 REST-rajapinta, joka on toteutettu Node.js:llä, TypeScriptillä, Expressillä ja SQLitellä (better-sqlite3).
 Ensimmäisellä käynnistyksellä luodaan tietokanta `db/liiga.db` ja täytetään se tiedostosta `liiga25-26.csv`.
@@ -10,11 +10,43 @@ npm install
 npm run dev      # kehitys (tsx watch)
 npm run build    # käännös kansioon dist/
 npm start        # käännetyn version ajo
-npm run reset    # tietokannana resetointi
+npm run reset    # tietokannan resetointi
 ```
 
-Asetukset ovat tiedostossa `.env`, joka ladataan `dotenv`-paketilla (`import 'dotenv/config'` tiedoston `src/App.ts` alussa). Ilman tiedostoa käytetään koodin oletusarvoja.
 Esimerkkipyynnöt kaikille rajapinnoille ovat tiedostossa `test.http` (VS Code REST Client).
+
+## Asetukset
+
+Asetukset luetaan tiedostosta `.env` `dotenv`-paketilla (`import 'dotenv/config'` tiedoston `src/App.ts` alussa). Kaikki ovat valinnaisia, ja ilman tiedostoa käytetään oletusarvoja.
+
+| Muuttuja | Oletus | Kuvaus |
+|---|---|---|
+| `HOST` | `localhost` | Palvelimen osoite |
+| `PORT` | `3000` | Palvelimen portti |
+| `CORS_ORIGIN` | `*` | Sallittu origin (`Access-Control-Allow-Origin`) |
+| `DB_FILE` | `./db/liiga.db` | SQLite-tietokannan polku |
+| `CSV_FILE` | `./liiga25-26.csv` | CSV, josta tietokanta alustetaan |
+
+Esimerkki `.env`:
+
+```
+PORT=3000
+CORS_ORIGIN=http://127.0.0.1:5500
+```
+
+## Rakenne
+
+```
+liiga25-26.csv            otteludata tietokannan alustukseen
+test.http                 esimerkkipyynnöt
+src/
+  App.ts                  Express-palvelin ja reitit
+  db.ts                   tietokantayhteys, taulut ja CSV:n tuonti
+  Game.ts                 tyypit ja syötteen validointi
+  routes/
+    teams.ts              /api/teams
+    games.ts              /api/games
+```
 
 ## Tietokanta
 

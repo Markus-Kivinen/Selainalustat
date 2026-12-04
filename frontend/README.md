@@ -1,4 +1,4 @@
-# Liiga 2025-2026: (synteettisen) otteludatan analysointi
+# Liiga 2025-2026 tilastot: frontend
 
 Selainsovellus, joka hakee Liigan runkosarjan 2025-2026 ottelut tietokannasta REST-rajapinnan kautta, tekee niistä analyyseja ja näyttää tulokset taulukoina ja D3-kaavioina.
 
@@ -8,7 +8,7 @@ Selainsovellus, joka hakee Liigan runkosarjan 2025-2026 ottelut tietokannasta RE
 - webpack + ts-loader
 - D3
 
-## Käynnistys
+## Käyttö
 
 Backendin pitää olla käynnissä (ks. [`../backend/README.md`](../backend/README.md)).
 
