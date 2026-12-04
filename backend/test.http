@@ -1,0 +1,47 @@
+### Root
+GET http://{{$dotenv HOST}}:{{$dotenv PORT}}/
+
+### All teams
+GET http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/teams
+
+### One team by Id
+GET http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/teams/1
+
+### All games
+GET http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/games
+
+### One game
+GET http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/games/1
+
+### Add a game
+POST http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/games
+Content-Type: application/json
+
+{
+    "game_date": "2026-04-01",
+    "home_team": "Tappara",
+    "away_team": "Ilves",
+    "home_goals": 3,
+    "away_goals": 2,
+    "result": "KJ",
+    "referee": "Antti Boman",
+    "attendance": 13455
+}
+
+### Update a game (use the id returned by POST)
+PUT http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/games/481
+Content-Type: application/json
+
+{
+    "game_date": "2026-04-01",
+    "home_team": "Tappara",
+    "away_team": "Ilves",
+    "home_goals": 2,
+    "away_goals": 4,
+    "result": "V",
+    "referee": "Antti Boman",
+    "attendance": 13455
+}
+
+### Delete a game
+DELETE http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/games/481
