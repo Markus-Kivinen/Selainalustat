@@ -315,6 +315,12 @@ label,
   padding: 0 5px;
   white-space: nowrap;
 }
+#footerTeams li {
+  cursor: pointer;
+}
+#footerTeams li:hover {
+  color: white;
+}
 #secondaryFooter {
   display: flex;
   align-items: center;

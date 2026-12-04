@@ -116,6 +116,13 @@ const main = async (): Promise<void> => {
   fromInput.addEventListener("change", update);
   toInput.addEventListener("change", update);
   teamSearch.addEventListener("input", update);
+  document.getElementById("footerTeams")!.addEventListener("click", (event) => {
+    const item = (event.target as Element).closest("li");
+    if (!item) return;
+    teamSearch.value = item.textContent ?? "";
+    update();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 
   let currentMetric = "wins";
   const showCharts = (metric: string): void => {
