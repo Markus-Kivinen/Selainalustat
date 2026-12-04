@@ -50,3 +50,4 @@ src/
 - Päivämäärävälin suodatus, välilehdet ja järjestettävät taulukot.
 - Tooltipit pylväissä (myös kosketusnäytöllä).
 - Responsiiviset kaaviot ja hampurilaisvalikko.
+- Haku joukkueiden nimillä.
