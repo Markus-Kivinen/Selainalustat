@@ -1,11 +1,10 @@
+import 'dotenv/config';
 import express, { Express, NextFunction, Request, Response } from 'express';
 import { SqliteError } from 'better-sqlite3';
 import { db, initDb } from './db';
 import teamsRouter from './routes/teams';
 import gamesRouter from './routes/games';
 import statsRouter from './routes/stats';
-import dotenv from 'dotenv';
-dotenv.config();
 
 initDb(process.argv.includes('--reset'));
 
