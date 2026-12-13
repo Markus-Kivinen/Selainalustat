@@ -3,6 +3,7 @@ import { SqliteError } from 'better-sqlite3';
 import { db, initDb } from './db';
 import teamsRouter from './routes/teams';
 import gamesRouter from './routes/games';
+import statsRouter from './routes/stats';
 import dotenv from 'dotenv';
 dotenv.config();
 
@@ -24,11 +25,12 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 });
 
 app.get('/', (req: Request, res: Response) => {
-    res.send('Liiga 2025-2026 statistics API. Try GET /api/games');
+    res.send('Liiga 2025-2026 statistics API. Try GET /api/games or GET /api/stats/standings');
 });
 
 app.use('/api/teams', teamsRouter);
 app.use('/api/games', gamesRouter);
+app.use('/api/stats', statsRouter);
 
 app.use((req: Request, res: Response) => {
     res.status(404).json({ error: `No route ${req.method} ${req.path}` });

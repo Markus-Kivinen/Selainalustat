@@ -19,6 +19,9 @@ GET http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/games?team=Tappara
 ### One game
 GET http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/games/1
 
+### Standings
+GET http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/stats/standings
+
 ### Add a game
 POST http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/games
 Content-Type: application/json

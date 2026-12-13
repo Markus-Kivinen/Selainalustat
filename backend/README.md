@@ -46,6 +46,7 @@ src/
   routes/
     teams.ts              /api/teams
     games.ts              /api/games
+    stats.ts              /api/stats
 ```
 
 ## Tietokanta
@@ -68,5 +69,6 @@ Tuloskoodit: `K`/`V` = koti-/vierasvoitto varsinaisella peliajalla, `KJ`/`VJ` = 
 | POST | `/api/games` | Ottelun lisäys |
 | PUT | `/api/games/:id` | Ottelun päivitys |
 | DELETE | `/api/games/:id` | Ottelun poisto |
+| GET | `/api/stats/standings` | Sarjataulukko SQL-kyselyllä laskettuna |
 
 Suodatus ja tilastot tehdään frontendissä `/api/games`-listasta.
