@@ -7,8 +7,14 @@ GET http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/teams
 ### One team by Id
 GET http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/teams/1
 
+### One team's games
+GET http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/teams/1/games
+
 ### All games
 GET http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/games
+
+### Games of one team
+GET http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/games?team=Tappara
 
 ### One game
 GET http://{{$dotenv HOST}}:{{$dotenv PORT}}/api/games/1

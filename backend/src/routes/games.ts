@@ -5,7 +5,10 @@ import { Game, Team, validateGameInput } from '../Game';
 const router = Router();
 
 router.get('/', (req: Request, res: Response) => {
-    const games = db.prepare('SELECT * FROM games_view ORDER BY game_date, game_id').all() as Game[];
+    const team = req.query.team;
+    const games = typeof team === 'string'
+        ? db.prepare('SELECT * FROM games_view WHERE home_team = ? OR away_team = ? ORDER BY game_date, game_id').all(team, team) as Game[]
+        : db.prepare('SELECT * FROM games_view ORDER BY game_date, game_id').all() as Game[];
     res.json(games);
 });
 

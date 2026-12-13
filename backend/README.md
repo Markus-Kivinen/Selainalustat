@@ -62,7 +62,8 @@ Tuloskoodit: `K`/`V` = koti-/vierasvoitto varsinaisella peliajalla, `KJ`/`VJ` = 
 |---|---|---|
 | GET | `/api/teams` | Kaikki joukkueet |
 | GET | `/api/teams/:id` | Yksi joukkue |
-| GET | `/api/games` | Kaikki ottelut |
+| GET | `/api/teams/:id/games` | Joukkueen ottelut |
+| GET | `/api/games` | Kaikki ottelut, `?team=Tappara` rajaa yhden joukkueen otteluihin |
 | GET | `/api/games/:id` | Yksi ottelu |
 | POST | `/api/games` | Ottelun lisäys |
 | PUT | `/api/games/:id` | Ottelun päivitys |
